@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iH Studio — Series y proyectos de Minecraft</title>
+  <meta name="description" content="iH Studio es un equipo creativo de Minecraft: series, mapas, mods, plugins, modelos CPM, renders y su propio launcher para Windows y macOS." />
+  <meta property="og:title" content="iH Studio — Series y proyectos de Minecraft" />
+  <meta property="og:description" content="Series, mapas, mods, plugins, modelos y renders de Minecraft. Descarga el iH Studio Launcher." />
+  <meta property="og:image" content="https://ihstudio.blog/ih_studio_logo.png" />
+  <meta property="og:url" content="https://ihstudio.blog" />
+  <meta name="theme-color" content="#0b0c10" />
+  <link rel="icon" href="ih_studio_web_logo.png" />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --bg-2: #111318;
+      --card: #15171d;
+      --card-2: #1b1e25;
+      --line: rgba(255, 255, 255, 0.08);
+      --line-2: rgba(255, 255, 255, 0.14);
+      --text: #eef1f6;
+      --muted: #9aa3b2;
+      --dim: #6b7280;
+      --green: #4ade4a;
+      --green-2: #22c55e;
+      --violet: #8b5cf6;
+      --violet-2: #c4b5fd;
+      --discord: #5865f2;
+      --radius: 18px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+
+    /* ---------- Barra de arriba ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(14px) saturate(140%);
+      background: rgba(11, 12, 16, 0.72);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.02em; }
+    .brand img { width: 34px; height: 34px; object-fit: contain; }
+    .brand .mark {
+      display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--green), var(--violet)); color: #0b0c10; font-weight: 900; font-size: 15px;
+    }
+    .links { display: flex; gap: 4px; margin-left: 8px; }
+    .links a {
+      padding: 8px 12px; border-radius: 10px; color: var(--muted); font-size: 14px; font-weight: 600;
+      transition: color .2s, background .2s;
+    }
+    .links a:hover { color: var(--text); background: rgba(255, 255, 255, 0.05); }
+    .nav-cta { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+    .menu-btn { display: none; margin-left: auto; background: none; border: 1px solid var(--line-2); color: var(--text); border-radius: 10px; width: 42px; height: 42px; cursor: pointer; }
+
+    /* ---------- Botones ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      height: 46px; padding: 0 20px; border-radius: 12px; font-weight: 700; font-size: 15px;
+      border: 1px solid transparent; cursor: pointer; transition: transform .15s, box-shadow .2s, background .2s, border-color .2s;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn svg { width: 18px; height: 18px; flex: none; }
+    .btn-primary { background: var(--green); color: #07130a; box-shadow: 0 8px 30px -10px rgba(74, 222, 74, 0.6); }
+    .btn-primary:hover { box-shadow: 0 12px 36px -10px rgba(74, 222, 74, 0.8); }
+    .btn-discord { background: var(--discord); color: #fff; box-shadow: 0 8px 30px -12px rgba(88, 101, 242, 0.7); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.04); border-color: var(--line-2); color: var(--text); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
+    .btn-sm { height: 38px; padding: 0 14px; font-size: 14px; border-radius: 10px; }
+
+    /* ---------- Portada ---------- */
+    .hero { position: relative; padding: 110px 0 90px; overflow: hidden; isolation: isolate; }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: -2;
+      background:
+        linear-gradient(180deg, rgba(11, 12, 16, 0.55), var(--bg) 92%),
+        url("wallpaper_minecraft_warm_ocean_3840x2160.jpg") center / cover no-repeat,
+        radial-gradient(1200px 600px at 70% -10%, rgba(139, 92, 246, 0.35), transparent 60%),
+        radial-gradient(900px 500px at 10% 10%, rgba(74, 222, 74, 0.22), transparent 60%),
+        var(--bg);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: -1; opacity: 0.35;
+      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+    }
+    .hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 50px; align-items: center; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px;
+      border: 1px solid rgba(74, 222, 74, 0.35); background: rgba(74, 222, 74, 0.08); color: #b7f7b7;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.02em;
+    }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); }
+    h1 { font-size: clamp(38px, 5.4vw, 64px); line-height: 1.05; letter-spacing: -0.03em; margin: 18px 0 18px; font-weight: 850; }
+    h1 .grad { background: linear-gradient(90deg, var(--green), #a3f7a3 40%, var(--violet-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { font-size: 18px; color: var(--muted); max-width: 560px; margin: 0 0 30px; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero-note { margin-top: 18px; color: var(--dim); font-size: 13px; }
+
+    .hero-card {
+      position: relative; border-radius: 24px; padding: 28px; border: 1px solid var(--line-2);
+      background: linear-gradient(160deg, rgba(27, 30, 37, 0.92), rgba(17, 19, 24, 0.92));
+      box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .hero-card::before {
+      content: ""; position: absolute; inset: -1px; border-radius: 24px; padding: 1px; z-index: -1;
+      background: linear-gradient(140deg, rgba(74, 222, 74, 0.6), transparent 40%, rgba(139, 92, 246, 0.6));
+    }
+    .hero-logo { width: 140px; height: 140px; margin: 0 auto 10px; object-fit: contain; filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5)); }
+    .hero-card h3 { text-align: center; margin: 4px 0 2px; font-size: 20px; }
+    .hero-card p { text-align: center; color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .pill { padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); font-size: 13px; color: #d6dbe4; font-weight: 600; }
+
+    /* ---------- Secciones ---------- */
+    section { padding: 96px 0; }
+    .section-head { max-width: 680px; margin-bottom: 44px; }
+    .kicker { color: var(--green); font-weight: 800; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; }
+    h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.025em; margin: 10px 0 14px; font-weight: 800; }
+    .section-head p { color: var(--muted); font-size: 17px; margin: 0; }
+    .alt { background: linear-gradient(180deg, var(--bg), var(--bg-2) 20%, var(--bg-2) 80%, var(--bg)); }
+
+    /* Servicios */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      position: relative; padding: 26px; border-radius: var(--radius); border: 1px solid var(--line);
+      background: var(--card); transition: transform .2s, border-color .2s, background .2s;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--line-2); background: var(--card-2); }
+    .icon {
+      width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px;
+      background: rgba(74, 222, 74, 0.1); color: var(--green); border: 1px solid rgba(74, 222, 74, 0.25);
+    }
+    .icon.v { background: rgba(139, 92, 246, 0.12); color: var(--violet-2); border-color: rgba(139, 92, 246, 0.3); }
+    .icon svg { width: 22px; height: 22px; }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); font-size: 15px; }
+    .callout {
+      margin-top: 26px; display: flex; gap: 18px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+      padding: 22px 26px; border-radius: var(--radius); border: 1px dashed rgba(74, 222, 74, 0.35); background: rgba(74, 222, 74, 0.05);
+    }
+    .callout p { margin: 0; color: #cfe9cf; }
+    .callout small { display: block; color: var(--muted); margin-top: 4px; }
+
+    /* Launcher */
+    .launcher { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .shot {
+      position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line-2); aspect-ratio: 16 / 10;
+      background:
+        url("launcher_fondo.png") center / cover no-repeat,
+        linear-gradient(135deg, #1a1d24, #0f1116);
+      box-shadow: 0 40px 90px -35px rgba(0, 0, 0, 0.8);
+    }
+    .shot .bar { position: absolute; top: 0; left: 0; right: 0; height: 34px; display: flex; align-items: center; gap: 7px; padding: 0 14px; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(6px); }
+    .shot .bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3d45; display: block; }
+    .shot .badge { position: absolute; left: 16px; bottom: 16px; padding: 8px 12px; border-radius: 10px; background: rgba(11, 12, 16, 0.8); border: 1px solid var(--line-2); font-size: 13px; font-weight: 700; }
+    .features { list-style: none; padding: 0; margin: 24px 0 30px; display: grid; gap: 12px; }
+    .features li { display: flex; gap: 12px; align-items: flex-start; color: #d6dbe4; }
+    .features svg { width: 20px; height: 20px; color: var(--green); flex: none; margin-top: 3px; }
+    .dl { display: flex; gap: 12px; flex-wrap: wrap; }
+    .dl .btn { height: 54px; padding: 0 22px; }
+    .dl .btn span small { display: block; font-size: 11px; font-weight: 600; opacity: 0.75; line-height: 1; margin-bottom: 3px; }
+    .dl .btn span { text-align: left; line-height: 1.1; }
+    .dl-note { color: var(--dim); font-size: 13px; margin-top: 14px; }
+
+    /* Proyectos */
+    .projects { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; }
+    .project {
+      position: relative; min-height: 300px; border-radius: 22px; overflow: hidden; border: 1px solid var(--line);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 24px; isolation: isolate;
+      transition: transform .25s, border-color .25s;
+    }
+    .project:hover { transform: translateY(-4px); border-color: var(--line-2); }
+    .project .bg { position: absolute; inset: 0; z-index: -2; background-size: cover; background-position: center; transition: transform .6s; }
+    .project:hover .bg { transform: scale(1.05); }
+    .project::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 20%, rgba(8, 9, 12, 0.92)); }
+    .project .tag { align-self: flex-start; margin-bottom: auto; padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; background: rgba(11, 12, 16, 0.7); border: 1px solid var(--line-2); }
+    .project h3 { margin: 0 0 4px; font-size: 24px; letter-spacing: -0.01em; }
+    .project p { margin: 0 0 14px; color: #c3c9d4; font-size: 14px; }
+    .project .more { font-weight: 700; color: var(--green); font-size: 14px; display: inline-flex; gap: 6px; align-items: center; }
+    .project .logo { position: absolute; top: 18px; right: 18px; width: 120px; filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.6)); }
+
+    /* Studios */
+    .studios { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .studio { display: flex; gap: 20px; align-items: center; padding: 24px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); transition: border-color .2s, background .2s; }
+    .studio:hover { border-color: var(--line-2); background: var(--card-2); }
+    .studio img, .studio .ph { width: 76px; height: 76px; border-radius: 16px; object-fit: contain; background: #0f1116; border: 1px solid var(--line); flex: none; }
+    .studio .ph { display: grid; place-items: center; font-weight: 900; color: var(--muted); }
+    .studio h3 { margin: 0; font-size: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .studio p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .partner { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 999px; color: var(--violet-2); background: rgba(139, 92, 246, 0.14); border: 1px solid rgba(139, 92, 246, 0.35); }
+
+    /* Llamada final */
+    .cta {
+      position: relative; overflow: hidden; border-radius: 28px; padding: 60px 50px; text-align: center; border: 1px solid var(--line-2);
+      background:
+        radial-gradient(600px 300px at 20% 0%, rgba(74, 222, 74, 0.22), transparent 60%),
+        radial-gradient(600px 300px at 80% 100%, rgba(139, 92, 246, 0.28), transparent 60%),
+        var(--card);
+    }
+    .cta h2 { margin-top: 0; }
+    .cta p { color: var(--muted); max-width: 560px; margin: 0 auto 28px; font-size: 17px; }
+    .cta .row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    /* Pie */
+    footer { border-top: 1px solid var(--line); padding: 50px 0 34px; color: var(--muted); font-size: 14px; }
+    .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; }
+    .foot h4 { color: var(--text); margin: 0 0 12px; font-size: 14px; }
+    .foot a { display: block; padding: 4px 0; color: var(--muted); transition: color .2s; }
+    .foot a:hover { color: var(--text); }
+    .foot a.brand { display: flex; }
+    .foot-bottom { margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; color: var(--dim); font-size: 13px; }
+
+    /* Animación al bajar */
+    /* Solo se oculta si el JavaScript funciona; si no, todo se ve igual */
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+      .btn, .card, .project, .project .bg { transition: none; }
+    }
+
+    /* Móvil */
+    @media (max-width: 980px) {
+      .links, .nav-cta .btn-ghost { display: none; }
+      .menu-btn { display: grid; place-items: center; margin-left: 0; }
+      .nav .wrap { gap: 12px; }
+      .hero .wrap, .launcher { grid-template-columns: 1fr; }
+      .hero { padding: 70px 0 60px; }
+      .grid-3 { grid-template-columns: 1fr 1fr; }
+      .projects { grid-template-columns: 1fr; }
+      .studios { grid-template-columns: 1fr; }
+      .foot { grid-template-columns: 1fr 1fr; }
+      .links.open {
+        display: flex; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; padding: 12px 20px 18px;
+        background: rgba(11, 12, 16, 0.97); border-bottom: 1px solid var(--line); margin: 0;
+      }
+    }
+    @media (max-width: 620px) {
+      .grid-3 { grid-template-columns: 1fr; }
+      section { padding: 70px 0; }
+      .cta { padding: 44px 22px; }
+      .nav-cta .btn-discord span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra de arriba -->
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="iH Studio — inicio">
+        <img src="ih_studio_web_logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mark',textContent:'iH'}))" />
+        <span>iH Studio</span>
+      </a>
+      <nav class="links" id="links" aria-label="Secciones">
+        <a href="#servicios">Servicios</a>
+        <a href="#launcher">Launcher</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="juegos.html">Juegos</a>
+        <a href="unete.html">Únete</a>
+        <a href="se_busca.html">Se busca</a>
+        <a href="donar.html">Donar</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost btn-sm" href="#launcher">Descargar launcher</a>
+        <a class="btn btn-discord btn-sm" href="https://discord.gg/MrWATVpUKh" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.7 19.7 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.4C.6 9.1-.3 13.6.1 18.1A19.9 19.9 0 0 0 6.2 21l1.3-2.1a12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9l1.3 2.1a19.8 19.8 0 0 0 6.1-2.9c.5-5.2-.8-9.7-3.6-13.7ZM8.3 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7.4 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
+          <span>Discord</span>
+        </a>
+      </div>
+      <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="links">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Portada -->
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-bg"></div>
+      <div class="hero-grid"></div>
+      <div class="wrap">
+        <div class="reveal">
+          <span class="eyebrow"><span class="dot"></span> Equipo creativo de Minecraft</span>
+          <h1 id="titulo">Creamos <span class="grad">series de Minecraft</span> y te ayudamos a crear la tuya.</h1>
+          <p class="lead">Somos el equipo creativo de iH Studio: hacemos series y eventos, y ayudamos a otros estudios con mapas, mods, plugins, modelos y renders. También creamos páginas web.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="https://discord.gg/MrWATVpUKh" target="_blank" rel="noopener">
+              Pedir ayuda para mi serie
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#launcher">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+              Descargar el launcher
+            </a>
+          </div>
+          <p class="hero-note">Las solicitudes se hacen abriendo un ticket en nuestro Discord.</p>
+        </div>
+        <div class="hero-card reveal">
+          <img class="hero-logo" src="ih_studio_logo.png" alt="Logo de iH Studio" onerror="this.style.display='none'" />
+          <h3>iH Studio</h3>
+          <p>Series, eventos y proyectos de Minecraft</p>
+          <div class="pill-row">
+            <span class="pill">Modelos CPM</span>
+            <span class="pill">Mapas</span>
+            <span class="pill">Mods</span>
+            <span class="pill">Plugins</span>
+            <span class="pill">Renders</span>
+            <span class="pill">Páginas web</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="alt" aria-labelledby="t-servicios">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Servicios</span>
+          <h2 id="t-servicios">¿Necesitas ayuda para tu serie de Minecraft?</h2>
+          <p>Te damos una mano con lo que tu proyecto necesite, desde una idea hasta tenerlo listo para tus jugadores.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg></div>
+            <h3>Modelos CPM</h3>
+            <p>Modelos para skins y personajes con Customizable Player Models, listos para usar en tu serie.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/></svg></div>
+            <h3>Mapas</h3>
+            <p>Mundos y escenarios construidos a medida para la historia y las mecánicas de tu proyecto.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+            <h3>Mods</h3>
+            <p>Mods propios para tu serie. Según lo que pidas, pueden ser gratis o de pago.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4M7 7h10v5a5 5 0 0 1-10 0V7ZM12 17v4"/></svg></div>
+            <h3>Plugins</h3>
+            <p>Plugins para servidores: mecánicas, sistemas y herramientas para el staff.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-9 8"/></svg></div>
+            <h3>Renders</h3>
+            <p>Renders de Minecraft para portadas, miniaturas y presentaciones de tu serie.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
+            <h3>Páginas web</h3>
+            <p>Una página para tu serie o tu estudio, como esta, con tu propio dominio.</p>
+          </article>
+        </div>
+        <div class="callout reveal">
+          <div>
+            <p><strong>¿Quieres más información o una mano con tu serie?</strong> Abre un ticket en nuestro Discord.</p>
+            <small>Las ayudas grandes se cobran; el precio lo pones tú o iH Studio.</small>
+          </div>
+          <a class="btn btn-discord" href="https://discord.gg/MrWATVpUKh" target="_blank" rel="noopener">Abrir ticket en Discord</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Launcher -->
+    <section id="launcher" aria-labelledby="t-launcher">
+      <div class="wrap launcher">
+        <div class="shot reveal" aria-hidden="true">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <span class="badge">iH Studio Launcher</span>
+        </div>
+        <div class="reveal">
+          <span class="kicker">Ya disponible</span>
+          <h2 id="t-launcher">iH Studio Launcher</h2>
+          <p style="color: var(--muted); font-size: 17px; margin: 0">Nuestro propio launcher para jugar las series de iH Studio. Instalas, eliges el juego y le das a Jugar: el launcher se encarga del resto.</p>
+          <ul class="features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Instala solo la versión de Minecraft, los mods y la configuración de cada serie.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Se actualiza automáticamente, junto con los modpacks de cada serie.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Tienda y biblioteca de juegos, con códigos para canjear series.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Inicio de sesión con Discord y tu cuenta de Microsoft.</li>
+          </ul>
+          <div class="dl">
+            <a class="btn btn-primary" href="https://github.com/iHStudio/ih-studio-launcher/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3v-6Zm0 13 7.5 1v-7H3v6Zm8.5 1.1L21 21v-8.5h-9.5v7.1Zm0-15.2v7.1H21V3l-9.5 1.4Z"/></svg>
+              <span><small>Descargar para</small>Windows</span>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/iHStudio/ih-studio-launcher/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3 0 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.5 4.5 0 0 1-2.6-4ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.2 4.2 0 0 0-1 3.1 3.8 3.8 0 0 0 3-1.4Z"/></svg>
+              <span><small>Descargar para</small>macOS</span>
+            </a>
+          </div>
+          <p class="dl-note">Gratis. En la página de descargas elige el archivo <strong>.exe</strong> (Windows) o <strong>.dmg</strong> (Mac, chip Apple e Intel).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos" class="alt" aria-labelledby="t-proyectos">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Proyectos</span>
+          <h2 id="t-proyectos">Nuestras series</h2>
+          <p>Algunos de los proyectos de iH Studio. Todos se juegan desde el launcher.</p>
+        </div>
+        <div class="projects">
+          <a class="project reveal" href="btl.html">
+            <div class="bg" style="background-image: url('btl_fondo.png'), linear-gradient(135deg, #1e3a5f, #0e1a2b)"></div>
+            <img class="logo" src="btl_sin_fondo.png" alt="" onerror="this.remove()" />
+            <span class="tag">Serie</span>
+            <h3>BTL</h3>
+            <p>Un battle royale épico desarrollado por iH Gaminhs.</p>
+            <span class="more">Ver serie →</span>
+          </a>
+          <a class="project reveal" href="grassland.html">
+            <div class="bg" style="background-image: url('montañafondo.jpg'), linear-gradient(135deg, #1f4d2b, #0e1a12)"></div>
+            <span class="tag">Serie</span>
+            <h3>GrassLand</h3>
+            <p>Conoce el mundo de GrassLand.</p>
+            <span class="more">Ver serie →</span>
+          </a>
+          <a class="project reveal" href="juegos.html">
+            <div class="bg" style="background-image: url('SS_Cherry_Wallpaper_04.jpg'), linear-gradient(135deg, #4a2340, #160e18)"></div>
+            <span class="tag">Catálogo</span>
+            <h3>Todos los juegos</h3>
+            <p>Mira todas las series y juegos de iH Studio.</p>
+            <span class="more">Ver juegos →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estudios -->
+    <section aria-labelledby="t-studios">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Colaboraciones</span>
+          <h2 id="t-studios">Estudios con los que hemos trabajado</h2>
+        </div>
+        <div class="studios">
+          <a class="studio reveal" href="whitestudio.html" title="Ver página de White Studios">
+            <img src="white_studios_logo.png" alt="White Studios" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'WS'}))" />
+            <div>
+              <h3>White Studios <span class="partner">PARTNER</span></h3>
+              <p>Ayudamos en Whitesafio Beta (imitación de Dedsafio 4) y en modelos para skins.</p>
+            </div>
+          </a>
+          <a class="studio reveal" href="https://discord.gg/yqwRnKgQKj" target="_blank" rel="noopener" title="Unirse al Discord de SDN Studios">
+            <img src="sdn_studios_logo.png" alt="SDN Studios" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'SDN'}))" />
+            <div>
+              <h3>SDN Studios</h3>
+              <p>Ayudamos con renders de Minecraft para Permashaden 4.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Llamada final -->
+    <section style="padding-top: 0">
+      <div class="wrap">
+        <div class="cta reveal">
+          <h2>¿Quieres ser parte de iH Studio?</h2>
+          <p>Únete al equipo creativo o entra a nuestro Discord para participar en eventos, series y proyectos.</p>
+          <div class="row">
+            <a class="btn btn-primary" href="unete.html">Únete al equipo</a>
+            <a class="btn btn-discord" href="https://discord.gg/MrWATVpUKh" target="_blank" rel="noopener">Entrar al Discord</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <a class="brand" href="./" style="padding: 0; color: var(--text)"><span class="mark">iH</span><span>iH Studio</span></a>
+          <p style="margin: 14px 0 0; max-width: 320px">¿Encontraste un error en esta página? Avísanos abriendo un ticket en nuestro Discord.</p>
+        </div>
+        <div>
+          <h4>Estudio</h4>
+          <a href="#servicios">Servicios</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="unete.html">Únete</a>
+          <a href="se_busca.html">Se busca</a>
+        </div>
+        <div>
+          <h4>Juegos</h4>
+          <a href="btl.html">BTL</a>
+          <a href="grassland.html">GrassLand</a>
+          <a href="juegos.html">Todos los juegos</a>
+          <a href="#launcher">Launcher</a>
+        </div>
+        <div>
+          <h4>Comunidad</h4>
+          <a href="https://discord.gg/MrWATVpUKh" target="_blank" rel="noopener">Discord</a>
+          <a href="donar.html">Donar</a>
+          <a href="whitestudio.html">White Studios</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span id="year">2026</span> iH Studio. Todos los derechos reservados.</span>
+        <span>No somos parte de Mojang ni de Microsoft.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.documentElement.classList.add('js')
+    // Año del pie
+    document.getElementById('year').textContent = new Date().getFullYear()
+
+    // Menú en móvil
+    const menuBtn = document.getElementById('menu-btn')
+    const links = document.getElementById('links')
+    menuBtn.addEventListener('click', () => {
+      const open = links.classList.toggle('open')
+      menuBtn.setAttribute('aria-expanded', String(open))
+    })
+    links.addEventListener('click', (e) => {
+      if (e.target.tagName === 'A') {
+        links.classList.remove('open')
+        menuBtn.setAttribute('aria-expanded', 'false')
+      }
+    })
+
+    // Aparición suave al bajar
+    const items = document.querySelectorAll('.reveal')
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in')
+            io.unobserve(entry.target)
+          }
+        })
+      }, { threshold: 0.12 })
+      items.forEach((el) => io.observe(el))
+    } else {
+      items.forEach((el) => el.classList.add('in'))
+    }
+  </script>
+</body>
+</html>
