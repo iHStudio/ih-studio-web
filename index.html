@@ -1,265 +1,241 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<script>if(location.pathname.endsWith('/index.html'))history.replaceState(null,'',location.pathname.slice(0,-10)+location.search+location.hash);</script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iH Studio — Minecraft</title>
-<link rel="icon" type="image/png" href="ih_studio_web_logo.png">
-<style>
-  :root{
-    --bg-fallback: #0a1c2e;
-    --panel: rgba(21, 26, 33, 0.7);
-    --text:#e9edf2;
-    --muted:#a0b0c4;
-    --border: rgba(255, 255, 255, 0.15);
-    --green:#4ade4a;
-    --accent:#8b5cf6;
-    --nav-h: 72px;
-  }
-  *{box-sizing:border-box;}
-  
-  html { background-color: var(--bg-fallback); overflow-x: hidden; }
-  
-  body{
-    margin:0;
-    font-family:"Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-    color:var(--text); padding-top:var(--nav-h);
-    position: relative; z-index: 1; overflow-x: hidden;
-  }
-
-  .bg-image {
-    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-    object-fit: cover; z-index: -2; opacity: 0.75; filter: blur(2px);
-  }
-
-  .bg-overlay {
-    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
-    background: rgba(0, 0, 0, 0.35); z-index: -1; pointer-events: none;
-  }
-
-  a{color:inherit;text-decoration:none;}
-
-  .navbar{
-    position:fixed; top:0; left:0; right:0; height:var(--nav-h);
-    display:grid; grid-template-columns: 1fr auto 1fr; align-items:center;
-    padding:0 20px;
-    background:rgba(0, 0, 0, 0.85);
-    backdrop-filter:blur(12px); border-bottom:1px solid var(--border); z-index:1000;
-  }
-  
-  .brand-logo { justify-self: start; }
-  .logo-img { height: 56px; width: 56px; object-fit: cover; border-radius: 8px; display: block; }
-
-  .btl-center { justify-self: center; display: flex; align-items: center; }
-  .nav-img-logo { height: 32px; width: auto; object-fit: contain; display: block; transition: transform 0.2s; }
-  .btl-center:hover .nav-img-logo { transform: scale(1.1); }
-
-  .nav-links{justify-self: end; list-style:none; display:flex; align-items:center; flex-wrap:wrap; gap:0; margin:0; padding:0;}
-  .nav-links li{display:flex; align-items:center;}
-  .nav-links li + li::before{content:"|"; color:var(--border); margin:0 2px;}
-  .nav-links a{display:block; padding:8px 14px; border-radius:9px; color:var(--muted); font-weight:600; font-size:.95rem; transition:.18s;}
-  .nav-links a:hover{color:#fff; background:rgba(255,255,255,.1);}
-  .nav-links a.active{color:#fff; background:rgba(139,92,246,.35);}
-  .nav-links a.donar-btn { color: var(--green); font-weight: 900; letter-spacing: 1px; }
-  .nav-links a.donar-btn:hover { background: rgba(74, 222, 74, 0.15); color: #ffffff; }
-
-  main{width:100%; max-width:1000px; margin:0 auto; padding:70px 22px 90px;}
-  .hero{text-align:center;}
-  .hero h1{ margin:0; font-size:clamp(1.9rem,5vw,3.2rem); line-height:1.15; letter-spacing:-.5px; text-shadow: 0 2px 15px rgba(0,0,0,0.9); }
-  .hl{color:var(--green);}
-  
-  .subtext-box {
-    margin: 30px auto 0; max-width: 680px; color:#e2e8f0; font-size:1.1rem; line-height:1.7; font-weight: 500; 
-    text-align: center; text-shadow: 0 2px 8px rgba(0,0,0,0.9); background: rgba(0,0,0,0.5); padding: 20px; border-radius: 12px; 
-    backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.05);
-  }
-
-  .help-capsule {
-    margin: 40px auto 0; max-width: 680px; background: rgba(0,0,0,0.6); padding: 30px 25px; border-radius: 12px; 
-    backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-    text-shadow: 0 2px 8px rgba(0,0,0,0.9); text-align: center;
-  }
-
-  .help-title { color: #ffffff; font-size: 1.5rem; font-weight: 800; margin: 0 0 20px 0; line-height: 1.3; }
-  .help-text { color: #ffffff; font-size: 1.1rem; font-weight: 500; margin: 0 0 10px 0; }
-  
-  .help-list { list-style: none; padding: 0; margin: 0 auto 20px auto; display: inline-block; text-align: left; color: #ffffff; font-size: 1.05rem; line-height: 1.8; }
-  .help-list li { position: relative; padding-left: 15px; }
-  .help-list li::before { content: "-"; color: var(--green); position: absolute; left: 0; font-weight: bold; }
-  .help-footer-text { color: #ffffff; font-size: 1.05rem; font-weight: 500; margin: 0 0 15px 0; line-height: 1.6; }
-  .help-italic { color: #e2e8f0; font-size: 0.95rem; font-style: italic; margin: 0; line-height: 1.5; opacity: 0.8; }
-
-  .socials{display:flex; justify-content:center; gap:18px; margin-top:42px; flex-wrap:wrap;}
-  .social{
-    width:66px; height:66px; border-radius:18px; display:grid; place-items:center;
-    background:rgba(0,0,0,0.6); border:1px solid var(--border); transition:transform .2s, border-color .2s, box-shadow .2s;
-    backdrop-filter: blur(4px);
-  }
-  .social svg{width:30px; height:30px; fill:currentColor;}
-  .social.discord{color:#5865F2;}
-  .social:hover{transform:translateY(-5px); border-color:currentColor; box-shadow:0 12px 26px rgba(0,0,0,.6);}
-  .social-label{display:block; text-align:center; color:#e2e8f0; font-size:.85rem; margin-top:10px; font-weight: 600; text-shadow: 0 2px 4px #000;}
-
-  .launcher-capsule {
-    margin: 40px auto; max-width: 680px;
-    background: rgba(139, 92, 246, 0.15); border: 1px solid var(--accent);
-    border-radius: 18px; padding: 25px; text-align: center;
-    backdrop-filter: blur(8px); box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-  }
-  .launcher-capsule h2 { color: #ffffff; margin: 0 0 10px 0; font-size: 1.4rem; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
-  .launcher-capsule p { color: #c4b5fd; margin: 0; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: 0.95rem; }
-
-  .studios-section { margin-top: 20px; text-align: center; padding-bottom: 40px; }
-
-  .capsule {
-    display: inline-flex; flex-direction: column; align-items: center;
-    background: rgba(0, 0, 0, 0.6); border: 1px solid var(--border); border-radius: 24px;
-    padding: 25px 30px; backdrop-filter: blur(8px); box-shadow: 0 8px 32px rgba(0,0,0,0.5);
-    transition: transform 0.3s ease; width: 100%; max-width: 650px; 
-  }
-
-  .capsule:hover { transform: translateY(-5px); border-color: rgba(255,255,255,0.3); }
-
-  .capsule-title {
-    margin: 0 0 25px 0; font-size: 1.15rem; font-weight: 700; color: #ffffff; 
-    text-shadow: 0 2px 5px rgba(0,0,0,0.8); letter-spacing: 0.5px; text-align: center;
-    border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; width: 100%;
-  }
-
-  .studio-item { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 30px; width: 100%; margin-bottom: 30px; }
-  .studio-item:last-child { margin-bottom: 0; }
-  .studio-link { display: block; transition: transform 0.2s ease, opacity 0.2s ease; flex-shrink: 0; text-align: center; }
-  .studio-link:hover { transform: scale(1.05); opacity: 0.85; }
-  .studio-logo { max-width: 300px; max-height: 120px; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.8)); display: block; margin: 0 auto; }
-
-  .partner-text { display: block; color: var(--green); font-weight: 900; font-size: 0.95rem; letter-spacing: 2px; line-height: 1; margin-top: -8px; text-shadow: 0 0 10px rgba(74, 222, 74, 0.4); }
-
-  .studio-text-container { display: flex; flex-direction: column; text-align: left; gap: 8px; }
-  .studio-text-main { margin: 0; font-size: 1.15rem; color: #ffffff; font-weight: 700; }
-  .studio-text-sub { margin: 0; font-size: 1rem; color: var(--muted); font-weight: 500; margin-top: 4px; }
-
-  footer{
-    border-top:1px solid var(--border); background:rgba(0,0,0,.8);
-    padding:22px 18px; text-align:center; color:var(--muted); font-size:.9rem;
-  }
-  .footer-warning { margin: 0 0 10px 0; color: #e2e8f0; font-size: 0.95rem; font-weight: 600; }
-
-  @media (max-width: 900px){
-    .navbar { display: flex; justify-content: flex-start; overflow-x: auto; gap: 15px; }
-  }
-  @media (max-width:650px){
-    .navbar{ padding: 0 10px; gap: 10px; }
-    .logo-img { height: 40px; width: 40px; }
-    .nav-img-logo { height: 24px; }
-    .nav-links a{ padding: 6px 8px; font-size: 0.8rem; }
-    main { padding: 40px 15px 60px; }
-    .hero h1 { font-size: 2rem; }
-    .subtext-box { font-size: 1rem; padding: 15px; margin-top: 20px; }
-    .help-capsule { padding: 20px 15px; margin-top: 30px; }
-    .help-title { font-size: 1.3rem; margin-bottom: 15px; }
-    .help-text, .help-footer-text { font-size: 1rem; }
-    .help-list { font-size: 0.95rem; }
-    .help-italic { font-size: 0.9rem; }
-    .studios-section { margin-top: 30px; } 
-    .capsule { padding: 20px 15px; }
-    .capsule-title { font-size: 1.1rem; margin-bottom: 20px; }
-    .studio-item { flex-direction: column; text-align: center; gap: 15px; margin-bottom: 35px; }
-    .studio-text-container { text-align: center; align-items: center; }
-    .studio-logo { max-width: 90%; max-height: 100px; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>iH Studio — Series y proyectos de Minecraft</title>
+  <meta name="description" content="iH Studio es un equipo creativo de Minecraft: series, mapas, mods, plugins, modelos CPM, renders y su propio launcher para Windows y macOS." />
+  <meta property="og:title" content="iH Studio — Series y proyectos de Minecraft" />
+  <meta property="og:description" content="Series, mapas, mods, plugins, modelos y renders de Minecraft. Descarga el iH Studio Launcher." />
+  <meta property="og:image" content="https://ihstudio.blog/ih_studio_logo.png" />
+  <meta property="og:url" content="https://ihstudio.blog" />
+  <meta name="theme-color" content="#0b0c10" />
+  <link rel="icon" href="ih_studio_web_logo.png" />
+  <link rel="stylesheet" href="estilo.css?v=3" />
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-
-  <img src="wallpaper_minecraft_warm_ocean_3840x2160.jpg" class="bg-image" alt="Fondo Minecraft">
-  <div class="bg-overlay"></div>
-
-  <nav class="navbar">
-    <a href="./" class="brand-logo">
-      <img src="ih_studio_logo.png" alt="iH Studio" class="logo-img">
-    </a>
-    <a href="btl.html" class="btl-center" title="btl">
-      <img src="btl_sin_fondo.png" alt="btl" class="nav-img-logo">
-    </a>
-    <ul class="nav-links">
-      <li><a href="./" class="active">Minecraft</a></li>
-      <li><a href="grassland.html">GrassLand</a></li>
-      <li><a href="juegos.html">Juegos</a></li>
-      <li><a href="unete.html">Únete</a></li>
-      <li><a href="se_busca.html">SE BUSCA</a></li>
-      <li><a href="donar.html" class="donar-btn">DONAR</a></li>
-    </ul>
-  </nav>
+  <!-- Barra de arriba -->
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="iH Studio — inicio">
+        <img src="ih_studio_web_logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mark',textContent:'iH'}))" />
+        <span>iH Studio</span>
+      </a>
+      <nav class="links" id="links" aria-label="Secciones">
+        <a href="servicios.html">Servicios</a>
+        <a href="launcher.html">Launcher</a>
+        <a href="juegos.html">Juegos</a>
+        <a href="grassland.html">GrassLand</a>
+        <a href="unete.html">Únete</a>
+        <a href="se_busca.html">Se busca</a>
+        <a href="donar.html">Donar</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost btn-sm" href="launcher.html">Descargar launcher</a>
+        <a class="btn btn-discord btn-sm" href="https://discord.gg/MrWATVpUKh" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.7 19.7 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.4C.6 9.1-.3 13.6.1 18.1A19.9 19.9 0 0 0 6.2 21l1.3-2.1a12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9l1.3 2.1a19.8 19.8 0 0 0 6.1-2.9c.5-5.2-.8-9.7-3.6-13.7ZM8.3 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7.4 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
+          <span>Discord</span>
+        </a>
+      </div>
+      <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="links">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
 
   <main>
-    <section class="hero">
-      <h1>Crea tus series de <span class="hl">Minecraft</span><br>o <span class="hl">Pagina Web</span><br>con Ayuda de iH Studio</h1>
-      
-      <p class="subtext-box">
-        El servidor oficial de nuestro Equipo Creativo.<br>
-        Aquí encontrarás un espacio para Creación de juegos, Ideas, proyectos y desarrollo de contenido.<br>
-        Participa en actividades y Eventos en Minecraft organizados por iH Studio.<br>
-        Participa en series de Minecraft de otros Studios pero con ayuda de iH Studio
-      </p>
-
-      <div class="help-capsule">
-        <h2 class="help-title">Necesitas ayuda Para tu serie de Minecraft?</h2>
-        
-        <p class="help-text">Podemos ayudarte con:</p>
-        <ul class="help-list">
-          <li>Modelos (CPM)</li>
-          <li>Mapas</li>
-          <li>Mods (Dependiendo si es ayuda gratuita o pagada)</li>
-          <li>Plugins</li>
-          <li>Renders de Minecraft</li>
-          <li>etc..</li>
-        </ul>
-
-        <p class="help-footer-text">Para Recibir Más información o si necesitas una mano para tu serie, Abrir ticket en el Discord</p>
-        <p class="help-italic">Para ayudas Grandes se cobrará, el precio lo pones tu o iH Studio</p>
-      </div>
-
-      <div class="socials">
-        <div>
-          <a class="social discord" href="https://discord.gg/MrWATVpUKh" target="_blank" rel="noopener" aria-label="Discord de iH Studio" title="Discord oficial de iH Studio">
-            <svg viewBox="0 0 127.14 96.36" xmlns="http://www.w3.org/2000/svg">
-              <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
-            </svg>
-          </a>
-          <span class="social-label">Discord</span>
+    <!-- Portada -->
+    <!-- Escena: el fondo (espacio, cielo y océano) va detrás de la portada y las secciones de abajo -->
+    <div class="scene">
+    <section class="hero" aria-labelledby="titulo">
+      <div class="hero-bg"></div>
+      <div class="hero-grid"></div>
+      <div class="wrap">
+        <div class="reveal">
+          <span class="eyebrow"><span class="dot"></span> Equipo creativo de Minecraft</span>
+          <h1 id="titulo">Creamos <span class="grad">series de Minecraft</span> y te ayudamos a crear la tuya.</h1>
+          <p class="lead">Somos el equipo creativo de iH Studio: hacemos series y eventos, y ayudamos a otros estudios con mapas, mods, plugins, modelos y renders. También creamos páginas web.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="solicitud.html">
+              Pedir ayuda para mi serie
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="launcher.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+              Descargar el launcher
+            </a>
+          </div>
+          <p class="hero-note">Llena el formulario y te respondemos por Discord.</p>
+          <div class="pill-row hero-pills">
+            <span class="pill">Modelos CPM</span>
+            <span class="pill">Mapas</span>
+            <span class="pill">Mods</span>
+            <span class="pill">Plugins</span>
+            <span class="pill">Renders</span>
+            <span class="pill">Páginas web</span>
+          </div>
+        </div>
+        <!-- La Tierra en bloques, flotando en el espacio -->
+        <div class="planet reveal" aria-hidden="true">
+          <img src="tierra_cubo.png" alt="" />
         </div>
       </div>
     </section>
 
-    <div class="launcher-capsule">
-      <h2>Launcher de iH Studio</h2>
-      <p>Próximamente</p>
+    <!-- Servicios -->
+    <section id="servicios" class="alt" aria-labelledby="t-servicios">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Servicios</span>
+          <h2 id="t-servicios">¿Necesitas ayuda para tu serie de Minecraft?</h2>
+          <p>Te damos una mano con lo que tu proyecto necesite, desde una idea hasta tenerlo listo para tus jugadores.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg></div>
+            <h3>Modelos CPM</h3>
+            <p>Modelos para skins y personajes con Customizable Player Models, listos para usar en tu serie.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z"/><path d="M9 3v15M15 6v15"/></svg></div>
+            <h3>Mapas</h3>
+            <p>Mundos y escenarios construidos a medida para la historia y las mecánicas de tu proyecto.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+            <h3>Mods</h3>
+            <p>Mods propios para tu serie. Según lo que pidas, pueden ser gratis o de pago.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v4M15 3v4M7 7h10v5a5 5 0 0 1-10 0V7ZM12 17v4"/></svg></div>
+            <h3>Plugins</h3>
+            <p>Plugins para servidores: mecánicas, sistemas y herramientas para el staff.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="m21 16-5-5-9 8"/></svg></div>
+            <h3>Renders</h3>
+            <p>Renders de Minecraft para portadas, miniaturas y presentaciones de tu serie.</p>
+          </article>
+          <article class="card reveal">
+            <div class="icon v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></div>
+            <h3>Páginas web</h3>
+            <p>Una página para tu serie o tu estudio, como esta, con tu propio dominio.</p>
+          </article>
+        </div>
+        <div class="callout reveal">
+          <div>
+            <p><strong>¿Quieres una mano con tu serie?</strong> Cuéntanos tu proyecto en el formulario.</p>
+            <small>Las ayudas grandes se cobran; el precio lo pones tú o iH Studio.</small>
+          </div>
+          <a class="btn btn-primary" href="solicitud.html">Enviar solicitud</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Launcher -->
+    <section id="launcher" aria-labelledby="t-launcher">
+      <div class="wrap launcher">
+        <div class="shot reveal" aria-hidden="true">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <span class="badge">iH Studio Launcher</span>
+        </div>
+        <div class="reveal">
+          <span class="kicker">Ya disponible</span>
+          <h2 id="t-launcher">iH Studio Launcher</h2>
+          <p style="color: var(--muted); font-size: 17px; margin: 0">Nuestro propio launcher para jugar las series de iH Studio. Instalas, eliges el juego y le das a Jugar: el launcher se encarga del resto.</p>
+          <ul class="features">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Instala solo la versión de Minecraft, los mods y la configuración de cada serie.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Se actualiza automáticamente, junto con los modpacks de cada serie.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Tienda y biblioteca de juegos, con códigos para canjear series.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>Inicio de sesión con Discord y tu cuenta de Microsoft.</li>
+          </ul>
+          <div class="dl">
+            <a class="btn btn-primary" href="https://github.com/iHStudio/ih-studio-launcher/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3v-6Zm0 13 7.5 1v-7H3v6Zm8.5 1.1L21 21v-8.5h-9.5v7.1Zm0-15.2v7.1H21V3l-9.5 1.4Z"/></svg>
+              <span><small>Descargar para</small>Windows</span>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/iHStudio/ih-studio-launcher/releases/latest" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.5 1.3 0 1.8-.8 3.3-.8s2 .8 3.4.8 2.2-1.3 3.1-2.5a11 11 0 0 0 1.4-2.9 4.5 4.5 0 0 1-2.6-4ZM13.9 5a4.4 4.4 0 0 0 1-3.2 4.6 4.6 0 0 0-3 1.5 4.2 4.2 0 0 0-1 3.1 3.8 3.8 0 0 0 3-1.4Z"/></svg>
+              <span><small>Descargar para</small>macOS</span>
+            </a>
+          </div>
+          <p class="dl-note">Gratis. En la página de descargas elige el archivo <strong>.exe</strong> (Windows) o <strong>.dmg</strong> (Mac, chip Apple e Intel).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyectos -->
+    <section id="proyectos" class="alt" aria-labelledby="t-proyectos">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Proyectos</span>
+          <h2 id="t-proyectos">Nuestras series</h2>
+          <p>Algunos de los proyectos de iH Studio. Todos se juegan desde el launcher.</p>
+        </div>
+        <div class="projects">
+          <a class="project reveal" href="btl.html">
+            <div class="bg" style="background-image: url('btl_fondo.png'), linear-gradient(135deg, #1e3a5f, #0e1a2b)"></div>
+            <img class="logo" src="btl_sin_fondo.png" alt="" onerror="this.remove()" />
+            <span class="tag">Serie</span>
+            <h3>BTL</h3>
+            <p>Un battle royale épico desarrollado por iH Gaminhs.</p>
+            <span class="more">Ver serie →</span>
+          </a>
+          <a class="project reveal" href="grassland.html">
+            <div class="bg" style="background-image: url('montañafondo.jpg'), linear-gradient(135deg, #1f4d2b, #0e1a12)"></div>
+            <span class="tag">Serie</span>
+            <h3>GrassLand</h3>
+            <p>Conoce el mundo de GrassLand.</p>
+            <span class="more">Ver serie →</span>
+          </a>
+          <a class="project reveal" href="juegos.html">
+            <div class="bg" style="background-image: url('SS_Cherry_Wallpaper_04.jpg'), linear-gradient(135deg, #4a2340, #160e18)"></div>
+            <span class="tag">Catálogo</span>
+            <h3>Todos los juegos</h3>
+            <p>Mira todas las series y juegos de iH Studio.</p>
+            <span class="more">Ver juegos →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estudios -->
+    <section aria-labelledby="t-studios">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="kicker">Colaboraciones</span>
+          <h2 id="t-studios">Estudios con los que hemos trabajado</h2>
+        </div>
+        <div class="studios">
+          <a class="studio reveal" href="whitestudio.html" title="Ver página de White Studios">
+            <img src="white_studios_logo.png" alt="White Studios" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'WS'}))" />
+            <div>
+              <h3>White Studios <span class="partner">PARTNER</span></h3>
+              <p>Ayudamos en Whitesafio Beta (imitación de Dedsafio 4) y en modelos para skins.</p>
+            </div>
+          </a>
+          <a class="studio reveal" href="sdnstudios.html" title="Ver página de SDN Studios">
+            <img src="sdn_studios_logo.png" alt="SDN Studios" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'SDN'}))" />
+            <div>
+              <h3>SDN Studios</h3>
+              <p>Ayudamos con renders de Minecraft para Permashaden 4.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
     </div>
 
-    <section class="studios-section">
-      <div class="capsule">
-        <p class="capsule-title">Studios con el que se ha trabajado:</p>
-        
-        <div class="studio-item">
-          <a href="https://discord.gg/yqwRnKgQKj" target="_blank" rel="noopener noreferrer" class="studio-link" title="Unirse al Discord de SDN Studios">
-            <img src="sdn_studios_logo.png" alt="SDN Studios" class="studio-logo">
-          </a>
-          <div class="studio-text-container">
-            <p class="studio-text-main">Ayudado en Renders de Minecraft</p>
-            <p class="studio-text-sub">Permashaden 4</p>
-          </div>
-        </div>
-
-        <div class="studio-item">
-          <a href="whitestudio.html" class="studio-link" title="Ver página de White Studios">
-            <img src="white_studios_logo.png" alt="White Studios" class="studio-logo">
-            <span class="partner-text">(PARTNER)</span>
-          </a>
-          <div class="studio-text-container">
-            <p class="studio-text-main">Ayudado en Whitesafio Beta</p>
-            <p class="studio-text-main">Y en Modelos para skin</p>
-            <p class="studio-text-sub">imitación a Dedsafio 4</p>
+    <!-- Llamada final -->
+    <section style="padding-top: 0">
+      <div class="wrap">
+        <div class="cta reveal">
+          <h2>¿Quieres ser parte de iH Studio?</h2>
+          <p>Únete al equipo creativo o entra a nuestro Discord para participar en eventos, series y proyectos.</p>
+          <div class="row">
+            <a class="btn btn-primary" href="unete.html">Únete al equipo</a>
+            <a class="btn btn-discord" href="https://discord.gg/MrWATVpUKh" target="_blank" rel="noopener">Entrar al Discord</a>
           </div>
         </div>
       </div>
@@ -267,9 +243,41 @@
   </main>
 
   <footer>
-    <p class="footer-warning">Cualquier Error/Bug que encuentres en esta Pagina web, Informar abriendo ticket Dentro del server de discord</p>
-    Copyright &copy; <span id="year"></span> iH Studio. Todos los derechos reservados.
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <a class="brand" href="./" style="padding: 0; color: var(--text)"><span>iH Studio</span></a>
+          <p style="margin: 14px 0 0; max-width: 320px">¿Encontraste un error en esta página? Avísanos abriendo un ticket en nuestro Discord.</p>
+        </div>
+        <div>
+          <h4>Estudio</h4>
+          <a href="servicios.html">Servicios</a>
+          <a href="juegos.html">Proyectos</a>
+          <a href="unete.html">Únete</a>
+          <a href="se_busca.html">Se busca</a>
+        </div>
+        <div>
+          <h4>Juegos</h4>
+          <a href="btl.html">BTL</a>
+          <a href="grassland.html">GrassLand</a>
+          <a href="juegos.html">Todos los juegos</a>
+          <a href="launcher.html">Launcher</a>
+        </div>
+        <div>
+          <h4>Comunidad</h4>
+          <a href="https://discord.gg/MrWATVpUKh" target="_blank" rel="noopener">Discord</a>
+          <a href="donar.html">Donar</a>
+          <a href="whitestudio.html">White Studios</a>
+          <a href="sdnstudios.html">SDN Studios</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span id="year">2026</span> iH Studio. Todos los derechos reservados.</span>
+        <span>No asociado con Mojang ni Microsoft.</span>
+      </div>
+    </div>
   </footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+  <script src="sitio.js?v=3"></script>
 </body>
 </html>
