@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pedir ayuda para tu serie — iH Studio</title>
+  <meta name="description" content="Cuéntanos tu proyecto y te ayudamos: series de Minecraft, mods, mapas, plugins, modelos, renders y más." />
+  <meta name="theme-color" content="#0b0c10" />
+  <link rel="icon" href="ih_studio_web_logo.png" />
+  <link rel="stylesheet" href="estilo.css?v=3" />
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="iH Studio — inicio">
+        <img src="ih_studio_web_logo.png" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'mark',textContent:'iH'}))" />
+        <span>iH Studio</span>
+      </a>
+      <nav class="links" id="links" aria-label="Secciones">
+        <a href="servicios.html">Servicios</a>
+        <a href="launcher.html">Launcher</a>
+        <a href="juegos.html">Juegos</a>
+        <a href="grassland.html">GrassLand</a>
+        <a href="unete.html">Únete</a>
+        <a href="se_busca.html">Se busca</a>
+        <a href="donar.html">Donar</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="btn btn-ghost btn-sm" href="launcher.html">Descargar launcher</a>
+        <a class="btn btn-discord btn-sm" href="https://discord.gg/MrWATVpUKh" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.7 19.7 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.6 19.6 0 0 0-4.9 1.4C.6 9.1-.3 13.6.1 18.1A19.9 19.9 0 0 0 6.2 21l1.3-2.1a12.8 12.8 0 0 1-2-.9l.5-.4a14.2 14.2 0 0 0 12 0l.5.4a12.8 12.8 0 0 1-2 .9l1.3 2.1a19.8 19.8 0 0 0 6.1-2.9c.5-5.2-.8-9.7-3.6-13.7ZM8.3 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7.4 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
+          <span>Discord</span>
+        </a>
+      </div>
+      <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="links">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero" style="--page-bg: url('unete_fondo.png')">
+      <div class="hero-bg"></div>
+      <div class="hero-grid"></div>
+      <div class="wrap reveal">
+        <span class="eyebrow"><span class="dot"></span> Solicitud</span>
+        <h1>Pedir ayuda para tu serie</h1>
+        <p class="lead">Cuéntanos tu proyecto y te respondemos por Discord. Te ayudamos con series de Minecraft y otros juegos: mods, mapas, plugins, modelos, renders y más.</p>
+      </div>
+    </section>
+
+    <section class="content">
+      <div class="wrap">
+        <form class="panel form reveal" id="solicitud" novalidate>
+          <div class="form-grid">
+            <label class="field">
+              <span>Usuario de Discord <b>*</b></span>
+              <input type="text" name="discord" maxlength="33" placeholder="ej: ihgaminhs" autocomplete="off" spellcheck="false" required />
+              <small>Tu nombre de usuario (no el apodo), para poder escribirte.</small>
+            </label>
+            <label class="field">
+              <span>Nombre del proyecto <b>*</b></span>
+              <input type="text" name="project" maxlength="80" placeholder="ej: Survival Pirata" autocomplete="off" required />
+            </label>
+            <label class="field">
+              <span>Juego / motor <b>*</b></span>
+              <select name="engine" required>
+                <option value="">Elige uno…</option>
+                <option>Minecraft</option>
+                <option>Unity</option>
+                <option>Unreal Engine</option>
+                <option>Godot</option>
+                <option>Roblox</option>
+                <option>Otro</option>
+              </select>
+            </label>
+            <label class="field" id="engine-other" hidden>
+              <span>¿Cuál? <b>*</b></span>
+              <input type="text" name="engineOther" maxlength="30" placeholder="ej: GameMaker" autocomplete="off" />
+            </label>
+            <label class="field full">
+              <span>Descripción del proyecto <b>*</b></span>
+              <textarea name="description" rows="5" maxlength="3000" placeholder="¿De qué trata? ¿En qué etapa está? ¿Para cuándo lo necesitas?" required></textarea>
+            </label>
+            <fieldset class="field full">
+              <legend>¿En qué te podemos ayudar? <b>*</b></legend>
+              <div class="chips">
+                <label><input type="checkbox" name="services" value="Modelos CPM" /><span>Modelos CPM</span></label>
+                <label><input type="checkbox" name="services" value="Mapas" /><span>Mapas</span></label>
+                <label><input type="checkbox" name="services" value="Mods" /><span>Mods</span></label>
+                <label><input type="checkbox" name="services" value="Plugins" /><span>Plugins</span></label>
+                <label><input type="checkbox" name="services" value="Renders" /><span>Renders</span></label>
+                <label><input type="checkbox" name="services" value="Página web" /><span>Página web</span></label>
+                <label><input type="checkbox" name="services" value="Otro" /><span>Otro</span></label>
+              </div>
+              <textarea name="help" rows="3" maxlength="2000" placeholder="Cuéntanos con más detalle qué necesitas (opcional si marcaste algo arriba)."></textarea>
+            </fieldset>
+            <fieldset class="field full">
+              <legend>¿Poner el proyecto en el launcher oficial de iH Studio? <b>*</b></legend>
+              <p class="hint">Gratis y con protección de contenido: los mods van cifrados para que nadie los pueda robar.</p>
+              <div class="choice">
+                <label><input type="radio" name="launcher" value="si" /><span>Sí, quiero</span></label>
+                <label><input type="radio" name="launcher" value="no" /><span>No, gracias</span></label>
+              </div>
+            </fieldset>
+            <label class="field">
+              <span>Presupuesto <i>(opcional)</i></span>
+              <input type="text" name="budget" maxlength="60" placeholder="ej: 20 USD, a convenir…" autocomplete="off" />
+            </label>
+            <!-- campo trampa para bots (oculto) -->
+            <label class="trap" aria-hidden="true">No llenar <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-big" id="form-send">Enviar solicitud</button>
+            <span class="hint">Las ayudas grandes se cobran; el precio lo pones tú o iH Studio.</span>
+          </div>
+        </form>
+
+        <div class="panel highlight reveal form-done" id="form-done" hidden>
+          <h2>¡Solicitud enviada! 🎉</h2>
+          <p>Gracias. Revisaremos tu proyecto y te escribiremos por Discord. Para no perder el mensaje, entra a nuestro servidor.</p>
+          <p><a class="btn btn-discord" href="https://discord.gg/MrWATVpUKh" target="_blank" rel="noopener">Entrar al Discord de iH Studio</a></p>
+        </div>
+      </div>
+    </section>
+    <script>
+      ;(() => {
+        const ENDPOINT = 'https://ih-studio-discord-auth.ihstudio97.workers.dev/api/web/solicitud'
+        const form = document.getElementById('solicitud')
+        const status = document.getElementById('form-status')
+        const send = document.getElementById('form-send')
+        const engine = form.elements.engine
+        const other = document.getElementById('engine-other')
+        engine.addEventListener('change', () => (other.hidden = engine.value !== 'Otro'))
+        const fail = (msg, field) => {
+          status.textContent = msg
+          status.className = 'form-status err'
+          if (field) field.focus()
+        }
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault()
+          const f = form.elements
+          const services = [...form.querySelectorAll('input[name="services"]:checked')].map((x) => x.value)
+          const data = {
+            discord: f.discord.value.trim(),
+            project: f.project.value.trim(),
+            engine: engine.value === 'Otro' ? `Otro: ${f.engineOther.value.trim()}` : engine.value,
+            description: f.description.value.trim(),
+            services,
+            help: f.help.value.trim(),
+            launcher: (form.querySelector('input[name="launcher"]:checked') || {}).value || '',
+            budget: f.budget.value.trim(),
+            website: f.website.value
+          }
+          if (!/^@?[a-z0-9_.]{2,32}$/i.test(data.discord)) return fail('Escribe tu usuario de Discord (ej: ihgaminhs).', f.discord)
+          if (!data.project) return fail('Escribe el nombre del proyecto.', f.project)
+          if (!engine.value || (engine.value === 'Otro' && !f.engineOther.value.trim())) return fail('Elige el juego o motor.', engine)
+          if (data.description.length < 10) return fail('Cuéntanos un poco más del proyecto.', f.description)
+          if (!services.length && !data.help) return fail('Dinos en qué te podemos ayudar.', f.help)
+          if (!data.launcher) return fail('Elige si quieres el proyecto en el launcher.')
+          send.disabled = true
+          send.textContent = 'Enviando…'
+          status.textContent = ''
+          status.className = 'form-status'
+          try {
+            const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+            const out = await res.json().catch(() => ({}))
+            if (!res.ok || !out.ok) return fail(out.message || 'No se pudo enviar. Inténtalo de nuevo.')
+            form.hidden = true
+            document.getElementById('form-done').hidden = false
+            document.getElementById('form-done').scrollIntoView({ behavior: 'smooth', block: 'center' })
+          } catch {
+            fail('No se pudo conectar. Revisa tu internet e inténtalo de nuevo.')
+          } finally {
+            send.disabled = false
+            send.textContent = 'Enviar solicitud'
+          }
+        })
+      })()
+    </script>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <a class="brand" href="./" style="padding: 0; color: var(--text)"><span>iH Studio</span></a>
+          <p style="margin: 14px 0 0; max-width: 320px">¿Encontraste un error en esta página? Avísanos abriendo un ticket en nuestro Discord.</p>
+        </div>
+        <div>
+          <h4>Estudio</h4>
+          <a href="servicios.html">Servicios</a>
+          <a href="juegos.html">Proyectos</a>
+          <a href="unete.html">Únete</a>
+          <a href="se_busca.html">Se busca</a>
+        </div>
+        <div>
+          <h4>Juegos</h4>
+          <a href="btl.html">BTL</a>
+          <a href="grassland.html">GrassLand</a>
+          <a href="juegos.html">Todos los juegos</a>
+          <a href="launcher.html">Launcher</a>
+        </div>
+        <div>
+          <h4>Comunidad</h4>
+          <a href="https://discord.gg/MrWATVpUKh" target="_blank" rel="noopener">Discord</a>
+          <a href="donar.html">Donar</a>
+          <a href="whitestudio.html">White Studios</a>
+          <a href="sdnstudios.html">SDN Studios</a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© <span id="year">2026</span> iH Studio. Todos los derechos reservados.</span>
+        <span>No asociado con Mojang ni Microsoft.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="sitio.js?v=3"></script>
+</body>
+</html>
