@@ -172,6 +172,7 @@ h2 { font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.0
 .dl .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 620px) { .dl { grid-template-columns: 1fr; } }
 .dl-note { color: var(--dim); font-size: 13px; margin-top: 14px; }
+.dl-note a { color: #d6dbe4; text-decoration: underline; }
 
 /* Proyectos */
 .projects { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; }

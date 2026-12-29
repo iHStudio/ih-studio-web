@@ -291,3 +291,44 @@ if ('IntersectionObserver' in window) {
   resize()
   window.addEventListener('resize', resize)
 })()
+
+// Botones de descarga del launcher: apuntan directo al instalador de la última versión.
+// Si GitHub no responde, conservan su enlace normal a la página de descargas.
+;(function () {
+  var links = document.querySelectorAll('[data-dl]')
+  if (!links.length || !window.fetch) return
+  var KEY = 'ih-launcher-descargas'
+  var BASE = 'https://github.com/iHStudio/ih-studio-launcher/releases/download/'
+
+  function apply(files) {
+    links.forEach(function (a) {
+      var url = files[a.getAttribute('data-dl')]
+      if (!url || url.indexOf(BASE) !== 0) return
+      a.href = url
+      a.removeAttribute('target')
+    })
+  }
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY))
+    if (saved && Date.now() - saved.time < 10 * 60 * 1000) return apply(saved.files)
+  } catch (e) {}
+
+  fetch('https://api.github.com/repos/iHStudio/ih-studio-launcher/releases/latest')
+    .then(function (r) {
+      if (!r.ok) throw new Error(r.status)
+      return r.json()
+    })
+    .then(function (release) {
+      var files = {}
+      release.assets.forEach(function (f) {
+        var m = /\.(exe|dmg|AppImage|deb)$/.exec(f.name)
+        if (m) files[m[1]] = f.browser_download_url
+      })
+      apply(files)
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ time: Date.now(), files: files }))
+      } catch (e) {}
+    })
+    .catch(function () {})
+})()
